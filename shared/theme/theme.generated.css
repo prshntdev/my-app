@@ -1,0 +1,22 @@
+/* Auto-generated from theme.json — do not hand-edit permanently */
+:root {
+	--dl-bg0: #0b0d10;
+	--dl-bg1: #12151a;
+	--dl-bg2: #1a1f27;
+	--dl-bg3: #232a34;
+	--dl-border: #2c3440;
+	--dl-ink: #f2f5f8;
+	--dl-muted: #8b97a8;
+	--dl-accent: #2f7bff;
+	--dl-accent-soft: #1a4fbf;
+	--dl-ok: #3dd68c;
+	--dl-warn: #f0b429;
+	--dl-danger: #ff5c5c;
+	--dl-radius-sm: 8px;
+	--dl-radius-md: 12px;
+	--dl-radius-lg: 16px;
+	--dl-radius-xl: 22px;
+	--dl-font: "Segoe UI", "Trebuchet MS", sans-serif;
+	--dl-sidebar: 320px;
+	--dl-device-tile: 72px;
+}

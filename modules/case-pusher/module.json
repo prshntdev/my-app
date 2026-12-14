@@ -1,0 +1,24 @@
+{
+  "id": "case-pusher",
+  "name": "Case Display Pusher",
+  "version": "1.0.0",
+  "description": "Reverse-engineered GCB200/USB35 temp push: select HID/serial devices, save multi-device config, customize numbers",
+  "ui": {
+    "entry": "ui/index.html",
+    "title": "Case Display Pusher"
+  },
+  "commands": [
+    { "name": "status" },
+    { "name": "listDevices" },
+    { "name": "getConfig" },
+    { "name": "saveConfig", "params": ["config"] },
+    { "name": "startPush" },
+    { "name": "stopPush" },
+    { "name": "stopGcb200" },
+    { "name": "testOnce" }
+  ],
+  "events": ["push", "error"],
+  "companion": {
+    "discoverable": true
+  }
+}

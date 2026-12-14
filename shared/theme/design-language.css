@@ -1,0 +1,303 @@
+/* Shared Studio design language — loaded by every app UI */
+:root {
+	--dl-bg0: #0b0d10;
+	--dl-bg1: #12151a;
+	--dl-bg2: #1a1f27;
+	--dl-bg3: #232a34;
+	--dl-border: #2c3440;
+	--dl-ink: #f2f5f8;
+	--dl-muted: #8b97a8;
+	--dl-accent: #2f7bff;
+	--dl-accent-soft: #1a4fbf;
+	--dl-ok: #3dd68c;
+	--dl-warn: #f0b429;
+	--dl-danger: #ff5c5c;
+	--dl-radius-sm: 8px;
+	--dl-radius-md: 12px;
+	--dl-radius-lg: 16px;
+	--dl-radius-xl: 22px;
+	--dl-font: "Segoe UI", "Trebuchet MS", sans-serif;
+	--dl-sidebar: 320px;
+	--dl-device-tile: 72px;
+}
+
+.dl-app {
+	margin: 0;
+	min-height: 100vh;
+	font-family: var(--dl-font);
+	color: var(--dl-ink);
+	background: var(--dl-bg0);
+}
+
+.dl-shell {
+	display: grid;
+	grid-template-columns: var(--dl-sidebar) 1fr;
+	min-height: 100vh;
+}
+
+@media (max-width: 860px) {
+	.dl-shell { grid-template-columns: 1fr; }
+}
+
+.dl-sidebar {
+	background: var(--dl-bg1);
+	border-right: 1px solid var(--dl-border);
+	padding: 16px 14px 24px;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.dl-main {
+	background: var(--dl-bg0);
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	position: relative;
+}
+
+.dl-back {
+	color: var(--dl-muted);
+	text-decoration: none;
+	font-size: 0.85rem;
+}
+.dl-back:hover { color: var(--dl-accent); }
+
+.dl-title {
+	margin: 0;
+	font-size: 1.15rem;
+	font-weight: 650;
+}
+
+.dl-sub {
+	margin: 4px 0 0;
+	color: var(--dl-muted);
+	font-size: 0.85rem;
+	line-height: 1.4;
+}
+
+.dl-section-label {
+	margin: 0 0 8px;
+	font-size: 0.75rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--dl-muted);
+}
+
+.dl-device-row {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+	align-items: center;
+}
+
+.dl-device-tile {
+	width: var(--dl-device-tile);
+	height: var(--dl-device-tile);
+	border-radius: var(--dl-radius-md);
+	border: 2px solid transparent;
+	background: var(--dl-bg3);
+	color: var(--dl-ink);
+	cursor: pointer;
+	display: grid;
+	place-items: center;
+	overflow: hidden;
+	position: relative;
+	padding: 0;
+}
+.dl-device-tile img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.dl-device-tile span {
+	font-size: 0.65rem;
+	text-align: center;
+	padding: 4px;
+	line-height: 1.2;
+}
+.dl-device-tile.is-active {
+	border-color: var(--dl-accent);
+	box-shadow: 0 0 0 1px color-mix(in srgb, var(--dl-accent) 50%, transparent);
+}
+.dl-device-tile.add {
+	border: 1px dashed var(--dl-border);
+	color: var(--dl-muted);
+	font-size: 1.4rem;
+}
+
+.dl-tabs {
+	display: flex;
+	gap: 14px;
+	border-bottom: 1px solid var(--dl-border);
+	padding-bottom: 0;
+}
+.dl-tab {
+	background: none;
+	border: none;
+	color: var(--dl-muted);
+	padding: 8px 2px 10px;
+	cursor: pointer;
+	font: inherit;
+	border-bottom: 2px solid transparent;
+}
+.dl-tab.is-active {
+	color: var(--dl-accent);
+	border-bottom-color: var(--dl-accent);
+}
+
+.dl-segment {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 4px;
+	padding: 4px;
+	background: var(--dl-bg2);
+	border-radius: var(--dl-radius-md);
+	border: 1px solid var(--dl-border);
+}
+.dl-segment button {
+	border: none;
+	background: transparent;
+	color: var(--dl-muted);
+	border-radius: var(--dl-radius-sm);
+	min-height: 34px;
+	cursor: pointer;
+	font: inherit;
+}
+.dl-segment button.is-active {
+	background: var(--dl-bg3);
+	color: var(--dl-ink);
+	box-shadow: inset 0 0 0 1px var(--dl-border);
+}
+
+.dl-btn {
+	min-height: 38px;
+	border-radius: var(--dl-radius-md);
+	border: 1px solid var(--dl-border);
+	background: var(--dl-bg3);
+	color: var(--dl-ink);
+	padding: 0 14px;
+	font: inherit;
+	cursor: pointer;
+}
+.dl-btn:hover { border-color: var(--dl-accent); }
+.dl-btn-primary {
+	background: var(--dl-accent);
+	border-color: var(--dl-accent);
+	color: #fff;
+}
+.dl-btn-primary:hover { filter: brightness(1.08); }
+.dl-btn-ghost {
+	background: transparent;
+}
+
+.dl-card {
+	background: var(--dl-bg2);
+	border: 1px solid var(--dl-border);
+	border-radius: var(--dl-radius-lg);
+	padding: 14px;
+}
+
+.dl-pad {
+	display: grid;
+	grid-template-columns: repeat(3, 48px);
+	gap: 8px;
+	justify-content: center;
+	margin: 10px 0;
+}
+.dl-pad button {
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	border: 1px solid var(--dl-border);
+	background: var(--dl-bg3);
+	color: var(--dl-ink);
+	cursor: pointer;
+	font-size: 1rem;
+}
+.dl-pad button:hover { border-color: var(--dl-accent); }
+
+.dl-preview {
+	flex: 1;
+	display: grid;
+	place-items: center;
+	background:
+		radial-gradient(800px 400px at 50% 0%, color-mix(in srgb, var(--dl-accent) 12%, transparent), transparent 60%),
+		var(--dl-bg0);
+	padding: 24px;
+}
+.dl-preview-empty {
+	text-align: center;
+	color: var(--dl-muted);
+}
+.dl-preview-empty .icon {
+	width: 64px;
+	height: 64px;
+	margin: 0 auto 12px;
+	border-radius: 50%;
+	border: 2px solid var(--dl-border);
+	display: grid;
+	place-items: center;
+	font-size: 1.4rem;
+	opacity: 0.7;
+}
+
+.dl-toolbar {
+	position: absolute;
+	left: 50%;
+	bottom: 22px;
+	transform: translateX(-50%);
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	padding: 10px 14px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--dl-bg2) 92%, transparent);
+	border: 1px solid var(--dl-border);
+	backdrop-filter: blur(8px);
+}
+
+.dl-field {
+	display: grid;
+	gap: 6px;
+	margin: 10px 0;
+}
+.dl-field label {
+	font-size: 0.8rem;
+	color: var(--dl-muted);
+}
+.dl-field input, .dl-field select {
+	min-height: 38px;
+	border-radius: var(--dl-radius-md);
+	border: 1px solid var(--dl-border);
+	background: var(--dl-bg3);
+	color: var(--dl-ink);
+	padding: 0 12px;
+	font: inherit;
+}
+
+.dl-status-ok { color: var(--dl-ok); }
+.dl-status-bad { color: var(--dl-danger); }
+.dl-muted { color: var(--dl-muted); }
+
+.dl-app-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 14px;
+}
+.dl-app-card {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 16px;
+	border-radius: var(--dl-radius-lg);
+	background: var(--dl-bg2);
+	border: 1px solid var(--dl-border);
+	text-decoration: none;
+	color: inherit;
+	transition: border-color 160ms ease, transform 160ms ease;
+}
+.dl-app-card:hover {
+	border-color: var(--dl-accent);
+	transform: translateY(-2px);
+}

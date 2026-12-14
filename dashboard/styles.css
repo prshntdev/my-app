@@ -1,0 +1,110 @@
+.home-shell {
+	max-width: 980px;
+	margin: 0 auto;
+	padding: 28px 20px 56px;
+	display: grid;
+	gap: 22px;
+}
+
+.app-tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+	gap: 12px;
+}
+
+.app-tile {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
+	min-height: 120px;
+	padding: 16px;
+	border-radius: var(--dl-radius-lg);
+	border: 1px solid var(--dl-border);
+	background: var(--dl-bg2);
+	color: inherit;
+	text-decoration: none;
+	transition: border-color 140ms ease, transform 140ms ease;
+}
+.app-tile:hover {
+	border-color: var(--dl-accent);
+	transform: translateY(-2px);
+}
+.app-tile .glyph {
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	background: var(--dl-bg3);
+	border: 1px solid var(--dl-border);
+	display: grid;
+	place-items: center;
+	font-weight: 700;
+	font-size: 0.95rem;
+	overflow: hidden;
+}
+.app-tile .glyph img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.app-tile .name {
+	margin: 0;
+	font-size: 1rem;
+	font-weight: 650;
+}
+.app-tile .state {
+	margin-top: auto;
+	font-size: 0.78rem;
+	color: var(--dl-muted);
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+.dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--dl-muted);
+}
+.dot.on { background: var(--dl-ok); }
+.dot.off { background: var(--dl-danger); }
+
+.home-services { padding: 16px; }
+.svc-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+.svc-head h2 {
+	margin: 0;
+	font-size: 1rem;
+}
+.svc-list { display: grid; gap: 10px; }
+.svc-row {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 12px;
+	align-items: center;
+	padding: 12px;
+	border-radius: var(--dl-radius-md);
+	background: var(--dl-bg1);
+	border: 1px solid var(--dl-border);
+}
+.svc-meta { display: grid; gap: 2px; }
+.svc-name { font-weight: 600; }
+.svc-status { font-size: 0.82rem; color: var(--dl-muted); }
+.svc-status.on { color: var(--dl-ok); }
+.svc-status.off { color: var(--dl-danger); }
+.svc-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.svc-msg {
+	min-height: 1.2em;
+	margin: 10px 0 0;
+	font-size: 0.85rem;
+	color: var(--dl-muted);
+}
+
+@media (max-width: 640px) {
+	.svc-row { grid-template-columns: 1fr; }
+}

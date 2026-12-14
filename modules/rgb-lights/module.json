@@ -1,0 +1,20 @@
+{
+  "id": "rgb-lights",
+  "name": "Case RGB Lights",
+  "version": "1.0.0",
+  "description": "Set case / ARGB lighting (OpenRGB + MSI Mystic Light device discovery)",
+  "ui": {
+    "entry": "ui/index.html",
+    "title": "Case RGB Lights"
+  },
+  "commands": [
+    { "name": "status" },
+    { "name": "listDevices" },
+    { "name": "getConfig" },
+    { "name": "saveConfig", "params": ["config"] },
+    { "name": "apply", "params": ["color", "brightness", "mode", "deviceIds"] },
+    { "name": "stop" }
+  ],
+  "events": ["lights"],
+  "companion": { "discoverable": true }
+}

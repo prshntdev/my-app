@@ -1,0 +1,31 @@
+{
+  "id": "emeet-studio",
+  "name": "Studio Dark",
+  "version": 1,
+  "colors": {
+    "bg0": "#0b0d10",
+    "bg1": "#12151a",
+    "bg2": "#1a1f27",
+    "bg3": "#232a34",
+    "border": "#2c3440",
+    "ink": "#f2f5f8",
+    "muted": "#8b97a8",
+    "accent": "#2f7bff",
+    "accentSoft": "#1a4fbf",
+    "ok": "#3dd68c",
+    "warn": "#f0b429",
+    "danger": "#ff5c5c",
+    "deviceRing": "#2f7bff"
+  },
+  "radius": {
+    "sm": "8px",
+    "md": "12px",
+    "lg": "16px",
+    "xl": "22px"
+  },
+  "font": "\"Segoe UI\", \"Trebuchet MS\", sans-serif",
+  "layout": {
+    "sidebarWidth": "320px",
+    "deviceTile": "72px"
+  }
+}

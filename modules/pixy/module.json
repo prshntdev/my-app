@@ -1,0 +1,33 @@
+{
+  "id": "pixy",
+  "name": "Pixy Camera",
+  "version": "1.1.0",
+  "description": "EMEET PIXY PTZ with device discovery, camera picker, and bridge start/stop",
+  "icon": null,
+  "ui": {
+    "entry": "ui/index.html",
+    "title": "Pixy Camera"
+  },
+  "commands": [
+    { "name": "status" },
+    { "name": "listDevices" },
+    { "name": "selectCamera", "params": ["cameraIndex"] },
+    { "name": "startBridge", "params": ["cameraIndex"] },
+    { "name": "stopBridge" },
+    { "name": "move", "params": ["direction", "speed"] },
+    { "name": "stop" },
+    { "name": "center" },
+    { "name": "goto", "params": ["pan", "tilt", "zoom"] },
+    { "name": "mode", "params": ["mode"] },
+    { "name": "gesture", "params": ["state"] },
+    { "name": "audio", "params": ["mode"] },
+    { "name": "autoPrivacy", "params": ["seconds"] },
+    { "name": "savePreset", "params": ["name"] },
+    { "name": "preset", "params": ["name"] }
+  ],
+  "events": ["status", "error"],
+  "companion": {
+    "curatedActions": true,
+    "discoverable": true
+  }
+}

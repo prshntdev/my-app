@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Case RGB Lights</title>
+	<link rel="stylesheet" href="/shared/theme/design-language.css">
+	<link rel="stylesheet" href="/shared/theme/theme.generated.css">
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body class="dl-app">
+	<div class="dl-shell">
+		<aside class="dl-sidebar">
+			<a class="dl-back" href="/">← Apps</a>
+			<div>
+				<h1 class="dl-title">Case RGB</h1>
+				<p class="dl-sub">Pick devices, set color / brightness, save. Applies via OpenRGB when running.</p>
+			</div>
+
+			<div>
+				<p class="dl-section-label">Devices</p>
+				<div id="deviceRow" class="dl-device-row"></div>
+			</div>
+
+			<div class="dl-tabs" id="tabs">
+				<button class="dl-tab is-active" data-tab="color">Color</button>
+				<button class="dl-tab" data-tab="presets">Presets</button>
+				<button class="dl-tab" data-tab="theme">Theme</button>
+			</div>
+
+			<div id="tab-color">
+				<div class="dl-field">
+					<label for="color">Color</label>
+					<input id="color" type="color" value="#2f7bff">
+				</div>
+				<div class="dl-field">
+					<label for="brightness">Brightness <span id="briLabel">80</span></label>
+					<input id="brightness" type="range" min="0" max="100" value="80">
+				</div>
+				<div class="dl-field">
+					<label for="mode">Mode</label>
+					<select id="mode">
+						<option value="static">Static</option>
+						<option value="breathing">Breathing</option>
+						<option value="rainbow">Rainbow</option>
+						<option value="off">Off</option>
+					</select>
+				</div>
+				<div class="row">
+					<button class="dl-btn dl-btn-primary" id="btnApply">Apply</button>
+					<button class="dl-btn" id="btnSave">Save</button>
+					<button class="dl-btn" id="btnOff">Lights off</button>
+				</div>
+				<p id="msg" class="dl-sub"></p>
+			</div>
+
+			<div id="tab-presets" hidden>
+				<div id="presets" class="preset-list"></div>
+			</div>
+
+			<div id="tab-theme" hidden>
+				<p class="dl-sub">Shared design language accent used across all apps.</p>
+				<div class="dl-field">
+					<label for="themeAccent">App accent</label>
+					<input id="themeAccent" type="color" value="#2f7bff">
+				</div>
+				<button class="dl-btn dl-btn-primary" id="btnSaveTheme">Save theme for all apps</button>
+			</div>
+		</aside>
+
+		<main class="dl-main">
+			<div class="dl-preview">
+				<div class="light-orb" id="orb"></div>
+				<p class="dl-muted" id="orbLabel">Case lighting preview</p>
+			</div>
+		</main>
+	</div>
+	<script src="app.js"></script>
+</body>
+</html>

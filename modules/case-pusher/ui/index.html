@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Case Display Pusher</title>
+	<link rel="stylesheet" href="/shared/theme/design-language.css">
+	<link rel="stylesheet" href="/shared/theme/theme.generated.css">
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body class="dl-app">
+	<main class="wrap">
+		<a class="dl-back" href="/">← Apps</a>
+		<header>
+			<h1 class="dl-title">Case Display Pusher</h1>
+			<p class="dl-sub">GCB200 → serial <code>USB35INCHIPSV2</code> (usually COM3). Select devices, customize protocol/numbers, save multi-device config, push temps.</p>
+			<p id="statusLine" class="status">Idle</p>
+		</header>
+		<section class="dl-card">
+			<div class="row">
+				<button class="dl-btn" id="btnRefresh">Refresh devices</button>
+				<button class="dl-btn" id="btnStopGcb">Stop GCB200</button>
+				<button class="dl-btn" id="btnTest">Test once</button>
+				<button class="dl-btn dl-btn-primary" id="btnStart">Start push</button>
+				<button class="dl-btn" id="btnStop">Stop push</button>
+				<button class="dl-btn" id="btnSave">Save selection</button>
+			</div>
+			<p id="msg" class="msg" role="status"></p>
+		</section>
+		<section>
+			<h2 class="dl-title" style="font-size:1rem;margin-top:18px">Devices</h2>
+			<div id="deviceTable"></div>
+			<button class="dl-btn secondary" id="btnAddCustom">+ Add custom device</button>
+		</section>
+		<section>
+			<h2 class="dl-title" style="font-size:1rem;margin-top:18px">Last packet</h2>
+			<pre id="lastPacket" class="packet">—</pre>
+		</section>
+	</main>
+	<script src="app.js"></script>
+</body>
+</html>

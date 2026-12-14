@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Pixy Camera</title>
+	<link rel="stylesheet" href="/shared/theme/design-language.css">
+	<link rel="stylesheet" href="/shared/theme/theme.generated.css">
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body class="dl-app">
+	<div class="dl-shell">
+		<aside class="dl-sidebar">
+			<a class="dl-back" href="/">← Apps</a>
+			<div>
+				<p class="dl-section-label">Camera</p>
+				<div id="deviceRow" class="dl-device-row"></div>
+			</div>
+
+			<div class="dl-tabs">
+				<button class="dl-tab is-active" data-panel="view">View</button>
+				<button class="dl-tab" data-panel="service">Service</button>
+				<button class="dl-tab" data-panel="assist">Assist</button>
+			</div>
+
+			<section id="panel-view">
+				<p class="dl-section-label">Camera mode</p>
+				<div class="dl-segment" id="modeSeg">
+					<button type="button" data-mode="idle" class="is-active">Manual</button>
+					<button type="button" data-mode="track">Tracking</button>
+					<button type="button" data-mode="privacy">Privacy</button>
+				</div>
+
+				<p class="dl-section-label" style="margin-top:14px">PTZ</p>
+				<div class="dl-pad" aria-label="Hold to move">
+					<button type="button" data-pixy-move="upleft">↖</button>
+					<button type="button" data-pixy-move="up">↑</button>
+					<button type="button" data-pixy-move="upright">↗</button>
+					<button type="button" data-pixy-move="left">←</button>
+					<button type="button" data-pixy-control="center">●</button>
+					<button type="button" data-pixy-move="right">→</button>
+					<button type="button" data-pixy-move="downleft">↙</button>
+					<button type="button" data-pixy-move="down">↓</button>
+					<button type="button" data-pixy-move="downright">↘</button>
+				</div>
+				<div class="row">
+					<button class="dl-btn" data-pixy-move="zoomout">Zoom −</button>
+					<button class="dl-btn" data-pixy-move="zoomin">Zoom +</button>
+					<button class="dl-btn" data-pixy-control="stop">Stop</button>
+				</div>
+			</section>
+
+			<section id="panel-service" hidden>
+				<p class="dl-sub" id="discoverNote">Finds USB VID_328F / PID_00C0, then camera indexes.</p>
+				<div class="dl-field">
+					<label for="pixyCameraSelect">Selected camera index</label>
+					<select id="pixyCameraSelect"></select>
+				</div>
+				<div class="row">
+					<button class="dl-btn" id="pixyRefreshDevices">Refresh</button>
+					<button class="dl-btn dl-btn-primary" id="pixyApplyCamera">Use & restart</button>
+				</div>
+				<div class="row">
+					<button class="dl-btn" id="pixyStartBridge">Start bridge</button>
+					<button class="dl-btn" id="pixyStopBridge">Stop bridge</button>
+				</div>
+				<p class="dl-sub" id="pixyBridgeMeta"></p>
+			</section>
+
+			<section id="panel-assist" hidden>
+				<div class="dl-field">
+					<label for="pixyAudio">Mic mode</label>
+					<select id="pixyAudio">
+						<option value="nc">Noise cancelling</option>
+						<option value="live">Live</option>
+						<option value="org">Original</option>
+					</select>
+				</div>
+				<button class="dl-btn" data-pixy-control="audio">Apply audio</button>
+				<button class="dl-btn" data-pixy-control="gesture" id="gestureBtn">Turn gestures on</button>
+				<div class="dl-field">
+					<label for="pixyAutoPrivacy">Auto privacy (sec)</label>
+					<input id="pixyAutoPrivacy" type="number" min="0" max="255" value="0">
+				</div>
+				<button class="dl-btn" data-pixy-control="autoprivacy">Set</button>
+			</section>
+		</aside>
+
+		<main class="dl-main">
+			<div class="dl-preview">
+				<div class="dl-preview-empty">
+					<div class="icon">📷</div>
+					<p id="pixyStatus">Checking Pixy…</p>
+					<button class="dl-btn dl-btn-primary" id="previewRefresh">Refresh</button>
+				</div>
+			</div>
+			<div class="dl-toolbar">
+				<span class="dl-muted">PIXY control</span>
+				<button class="dl-btn" data-pixy-control="center">Center</button>
+				<button class="dl-btn" id="toolbarStopBridge">Stop service</button>
+			</div>
+		</main>
+	</div>
+	<script src="app.js"></script>
+</body>
+</html>

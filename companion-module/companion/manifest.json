@@ -1,0 +1,23 @@
+{
+  "id": "prashant-companion",
+  "name": "prashant-companion",
+  "shortname": "prashant",
+  "description": "Pixy PTZ/modes, Soundboard, Case RGB, and Case Temps via the Prashant module host",
+  "repository": "https://github.com/mko1989/acCompaniment",
+  "bugs": "https://github.com/mko1989/acCompaniment/issues",
+  "type": "connection",
+  "version": "1.0.3",
+  "license": "MIT",
+  "maintainers": [{ "name": "HighPass" }],
+  "runtime": {
+    "type": "node22",
+    "api": "nodejs-ipc",
+    "apiVersion": "0.0.0",
+    "entrypoint": "../main.js",
+    "permissions": {}
+  },
+  "legacyIds": [],
+  "manufacturer": "HighPass",
+  "products": ["Prashant Studio"],
+  "keywords": ["pixy", "ptz", "soundboard", "rgb", "companion"]
+}

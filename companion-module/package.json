@@ -1,0 +1,28 @@
+{
+  "name": "prashant-companion",
+  "version": "1.0.3",
+  "description": "Bitfocus Companion module for Prashant host plugins (Pixy, Soundboard, RGB, Case Temps)",
+  "main": "main.js",
+  "license": "MIT",
+  "scripts": {
+    "build": "node ../scripts/build-module.js"
+  },
+  "dependencies": {
+    "@companion-module/base": "^1.12.0"
+  },
+  "companion": {
+    "buildDir": "dist",
+    "entrypoint": "main.js"
+  },
+  "files": [
+    "main.js",
+    "instance.js",
+    "remoteAppClient.js",
+    "config.js",
+    "actions.js",
+    "variables.js",
+    "feedbacks.js",
+    "presets.js",
+    "companion"
+  ]
+}

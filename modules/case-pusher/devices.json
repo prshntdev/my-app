@@ -1,0 +1,26 @@
+{
+  "intervalMs": 1000,
+  "stopGcb200OnStart": true,
+  "devices": [
+    {
+      "id": "gcb200-main",
+      "label": "GCB200 / USB35 bracket",
+      "enabled": true,
+      "transport": "serial",
+      "path": "COM3",
+      "protocol": "gcb200_serial_a9",
+      "baud": 115200,
+      "reportId": 0,
+      "custom": {
+        "size": 20,
+        "writes": []
+      },
+      "map": {
+        "cpuTemp": "cpuTemp",
+        "gpuTemp": "gpuTemp",
+        "cpuLoad": "cpuLoad",
+        "gpuLoad": "gpuLoad"
+      }
+    }
+  ]
+}

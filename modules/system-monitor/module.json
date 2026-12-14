@@ -1,0 +1,27 @@
+{
+  "id": "system-monitor",
+  "name": "CPU / GPU Monitor",
+  "version": "1.1.0",
+  "description": "Live CPU/GPU stats, in-case HID discovery, and stop controls for GCB200 / MSI case service",
+  "icon": null,
+  "ui": {
+    "entry": "ui/index.html",
+    "title": "CPU / GPU Monitor"
+  },
+  "commands": [
+    { "name": "status" },
+    { "name": "getCpu" },
+    { "name": "getMemory" },
+    { "name": "getGpu" },
+    { "name": "listDevices" },
+    { "name": "getCaseStatus" },
+    { "name": "stopService", "params": ["service"] },
+    { "name": "startService", "params": ["service"] },
+    { "name": "stopPusher" }
+  ],
+  "events": ["stats"],
+  "companion": {
+    "curatedActions": false,
+    "discoverable": true
+  }
+}

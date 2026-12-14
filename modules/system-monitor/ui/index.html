@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Monitor</title>
+	<link rel="stylesheet" href="/shared/theme/design-language.css">
+	<link rel="stylesheet" href="/shared/theme/theme.generated.css">
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body class="dl-app">
+	<main class="wrap">
+		<a class="dl-back" href="/">← Apps</a>
+		<header>
+			<h1 class="dl-title">Monitor</h1>
+			<p id="meta" class="dl-sub">Loading…</p>
+		</header>
+
+		<section class="meters">
+			<article class="dl-card meter">
+				<div class="meter-head">
+					<h2>CPU</h2>
+					<span id="cpuValue" class="value">—</span>
+				</div>
+				<div class="bar"><div id="cpuBar" class="fill"></div></div>
+				<p id="cpuDetail" class="dl-muted detail"></p>
+			</article>
+
+			<article class="dl-card meter">
+				<div class="meter-head">
+					<h2>Memory</h2>
+					<span id="memValue" class="value">—</span>
+				</div>
+				<div class="bar"><div id="memBar" class="fill mem"></div></div>
+				<p id="memDetail" class="dl-muted detail"></p>
+			</article>
+		</section>
+
+		<section>
+			<h2 class="section-title">GPU</h2>
+			<div id="gpuList" class="gpu-list">
+				<p class="dl-muted">Checking GPU…</p>
+			</div>
+		</section>
+
+		<section class="case-section dl-card">
+			<h2 class="section-title">Case services</h2>
+			<div id="svcRows" class="svc-rows"></div>
+			<p id="caseActionMsg" class="dl-muted" role="status"></p>
+		</section>
+	</main>
+	<script src="app.js"></script>
+</body>
+</html>
